@@ -1,0 +1,36 @@
+<!-- ============================================================
+  app.html — Template raiz
+
+  <router-outlet> é o "slot" dinâmico onde o Angular injeta
+  o componente correspondente à rota atual.
+
+  Estrutura da página:
+    ┌─────────────────────────────────┐
+    │  NavBar (sempre visível)        │
+    ├─────────────────────────────────┤
+    │  <router-outlet>                │
+    │  (muda conforme a URL)          │
+    │                                 │
+    │  /users      → UserList         │
+    │  /users/new  → UserForm         │
+    │  /users/edit/:id → UserForm     │
+    └─────────────────────────────────┘
+============================================================ -->
+
+<!-- Barra de navegação -->
+<nav class="bg-blue-700 text-white px-6 py-4 shadow-md">
+  <div class="max-w-4xl mx-auto flex items-center justify-between">
+    <a routerLink="/users" class="text-xl font-bold tracking-wide hover:opacity-80 transition">
+      🗂️ CRUD Angular + Spring
+    </a>
+    <a routerLink="/users/new"
+       class="text-sm bg-white text-blue-700 font-semibold px-4 py-1.5 rounded-full hover:bg-blue-50 transition">
+      + Novo Usuário
+    </a>
+  </div>
+</nav>
+
+<!-- Aqui o Angular renderiza o componente da rota atual -->
+<main class="bg-gray-50 min-h-screen">
+  <router-outlet />
+</main>
